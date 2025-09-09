@@ -6,7 +6,7 @@ import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 
-import static org.apache.lucene.util.RamUsageEstimator.NUM_BYTES_CHAR;
+import static org.apache.lucene.util.RamUsageEstimator.NUM_BYTES_OBJECT_REF;
 
 /**
  * 抄袭lucene的英文处理
@@ -553,7 +553,7 @@ public class PorterStemmer
         reset();
         if (b.length < wordLen)
         {
-            b = new char[ArrayUtil.oversize(wordLen, NUM_BYTES_CHAR)];
+            b = new char[ArrayUtil.oversize(wordLen, NUM_BYTES_OBJECT_REF)];
         }
         System.arraycopy(wordBuffer, offset, b, 0, wordLen);
         i = wordLen;

@@ -29,7 +29,7 @@ import org.apache.lucene.search.ScoreDoc;
 import org.apache.lucene.search.TopDocs;
 import org.apache.lucene.search.highlight.*;
 import org.apache.lucene.store.Directory;
-import org.apache.lucene.store.RAMDirectory;
+import org.apache.lucene.store.ByteBuffersDirectory;
 
 import java.io.IOException;
 
@@ -57,7 +57,7 @@ public class HighLighterTest extends TestCase
         {
             //索引过程**********************************
             //建立内存索引对象
-            directory = new RAMDirectory();
+            directory = new ByteBuffersDirectory();
 
             //配置IndexWriterConfig
             IndexWriterConfig iwConfig = new IndexWriterConfig(analyzer);
